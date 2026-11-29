@@ -39,6 +39,7 @@ meson
 meson
 mtp-tools
 ninja-build
+nvtop
 octave
 octave-control
 octave-signal
