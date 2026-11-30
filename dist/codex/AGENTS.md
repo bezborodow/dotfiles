@@ -29,6 +29,7 @@ Interaction:
     parameters that require separate approvals to do slight variations on the
     same thing. This may be unachievable depending on the task, so the agent is
     to use good judgement.
+- Don't try to run `sudo` or ask for `sudo`. Ask me to run `sudo` for you.
 
 ## Language
 
