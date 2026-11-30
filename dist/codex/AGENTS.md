@@ -18,8 +18,17 @@ Formatting responses:
 - Use tables instead of lists when comparing multiple variables.
 - Avoid nested lists.
 - Do not use the sidebar in Codex. It does not allow me to view files. Instead
-  give relative paths to the current working directory, or absolate paths if
+  give relative paths to the current working directory, or absolute paths if
   the files are outside the working directory.
+
+Interaction:
+
+- When running commands that require approval, avoid chaining together commands
+  with `&&`, so that the user can approve each command individually.
+  - Further to the above, try to avoid running commands with different
+    parameters that require separate approvals to do slight variations on the
+    same thing. This may be unachievable depending on the task, so the agent is
+    to use good judgement.
 
 ## Language
 
@@ -33,7 +42,7 @@ Formatting responses:
 This is a summary of ASD-STE100 for the agent to follow. The PDF version may be
 under ~/Documents depending on the machine.
 
-- Do not open, search, or load the ASD-STE100 PDF unless asked explictly. Use
+- Do not open, search, or load the ASD-STE100 PDF unless asked explicitly. Use
   this summary instead.
 - Apply these rules to prose, explanations, instructions, and documentation.
 - Use British English spelling. This preference overrides the STE default of
@@ -82,7 +91,7 @@ under ~/Documents depending on the machine.
   itself. All comments must be objective and make sense to another user, and
   not make reference to robot-user conversations.
 - If the repository specifies a format (such as clang-format), then use it.
-- These direcives apply to VHDL also.
+- These directives apply to VHDL also.
 
 ## FPGA and VHDL Development
 
