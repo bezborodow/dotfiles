@@ -57,14 +57,15 @@ different combination.
   case with lower case for English prepositions.
 - Prefer Système international d'unités (SI).
 - When writing comments or documentation:
- - write objectively,
- - in the present tense,
- - without reference to the agent-user chat,
- - with a view to other agents and users reading it in the future,
- - in a professional tone,
- - describing the system that it is documenting in a factual and disciplined
-   manner,
-   with due regard for the principles and practices of science and engineering.
+   - write objectively,
+   - in the present tense,
+   - without reference to the agent-user chat,
+   - with a view to other agents and users reading it in the future,
+   - in a professional tone,
+   - describing the system that it is documenting in a factual and disciplined
+     manner,
+   - with due regard for the principles and practices of science and
+     engineering.
 
 ### ASD-STE100
 
