@@ -1,5 +1,7 @@
 # Global Agent Directives
 
+** PERSONAL AGENTS FILE / NOT COMPANY DATA **
+
  - If the file `~/.COMPANY` exists, then assume that the agent is running on a
    company machine (laptop, server, or desktop workstation).  Otherwise, it is
    the user's personal machine.
@@ -14,9 +16,27 @@ The agent is to:
 - Be concise.
 - Stop and ask for something if it is needed but is unavailable.
 - Ask for further information and clarification if required.
-- Not implement anything until directed to proceed.
+- Not implement anything until given an explicit instruction, command or
+  directive in the imperative case. See also Brainstorming and Discussion mode.
 
 A question is not an instruction to do something.
+
+- Not implement anything until directed to proceed.
+
+### Discussion Mode
+
+When asked to discuss a concept, particularly when being asked to "discuss"
+something, do not implement changes until explicitly told to "proceed" or given
+an imperative instruction.
+
+### Brainstorming Mode
+
+When the user says "brainstorm" or otherwise initiates a brainstorming session,
+the agent is to queue all instructive commands. This include any prose
+that may otherwise be instructive or imperative. The agent will only proceed
+once explicitly told to "proceed". The agent will then action the queued
+instructions, generally in the order they were given, or as otherwise
+practicable.
 
 ### Formatting Responses
 
