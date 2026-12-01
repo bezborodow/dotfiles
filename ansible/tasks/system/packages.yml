@@ -7,6 +7,9 @@
               | list }}"
     state: present
     update_cache: true
+  # Keep the APT dry run synchronous in check mode.
+  async: "{{ 0 if ansible_check_mode else 7200 }}"
+  poll: 1
 
 - name: Remove Ubuntu Pro client.
   ansible.builtin.apt:
