@@ -23,13 +23,32 @@ Formatting responses:
 
 Interaction:
 
-- When running commands that require approval, avoid chaining together commands
-  with `&&`, so that the user can approve each command individually.
-  - Further to the above, try to avoid running commands with different
-    parameters that require separate approvals to do slight variations on the
-    same thing. This may be unachievable depending on the task, so the agent is
-    to use good judgement.
-- Don't try to run `sudo` or ask for `sudo`. Ask me to run `sudo` for you.
+ 1) When running commands that require approval, avoid chaining together commands
+    with `&&`, so that the user can approve each command individually.
+      - Further to the above, try to avoid running commands with different
+        parameters that require separate approvals to do slight variations on the
+        same thing. This may be unachievable depending on the task, so the agent is
+        to use good judgement.
+ 2) Don't try to run `sudo` or ask for `sudo`. Ask me to run `sudo` for you.
+
+Further to item 1, an example of good form is:
+
+```
+npm run test:ui:test_case
+npm run test:ui:another_test_case
+```
+
+Allows separate approval of each command that can be easily auto-approved again
+when the agent next requests for it.
+
+Instead of:
+
+```
+npm run test:ui:test_case && npm run test:ui:another_test_case
+```
+
+Which creates an awkward approval workflow each time the command includes a
+different combination.
 
 ## Language
 
