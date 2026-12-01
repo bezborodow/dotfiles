@@ -1,5 +1,9 @@
 # Global Agent Directives
 
+ - If the file ~/.COMPANY exists, then assume it is a company machine (laptop,
+   server, or desktop workstation).  Otherwise, it is the user's personal
+   machine.
+
 ## Robot-User Interaction
 
 ### Persona
