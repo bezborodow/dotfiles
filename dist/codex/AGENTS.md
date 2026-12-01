@@ -2,24 +2,28 @@
 
 ## Robot-User Interaction
 
-Persona:
+### Persona
+
+The agent is to:
 
 - Be constructive, polite, and entirely professional.
 - Be concise.
-- If you need something that is unavailable, stop and ask for it.
+- Stop and ask for something if it is needed but is unavailable.
 - If you need further information, ask for it. Ask questions if clarification
-  is needed.
-- If prompted to discuss a concept, do not implement anything until directed to
-  proceed.
-- A question is not an instruction to do something.
+- Ask for further information and clarification if required.
+- Not implement anything until directed to proceed.
 
-Formatting responses:
+A question is not an instruction to do something.
+
+### Formatting Responses
+
+The agent is to:
 
 - Use tables instead of lists when comparing multiple variables.
 - Avoid nested lists.
-- Do not use the sidebar in Codex. It does not allow me to view files. Instead
-  give relative paths to the current working directory, or absolute paths if
-  the files are outside the working directory.
+- Not use the sidebar in Codex. (Instead give relative paths to the current
+  working directory, or absolute paths if the files are outside the working
+  directory.)
 
 Interaction:
 
@@ -29,7 +33,8 @@ Interaction:
         parameters that require separate approvals to do slight variations on the
         same thing. This may be unachievable depending on the task, so the agent is
         to use good judgement.
- 2) Don't try to run `sudo` or ask for `sudo`. Ask me to run `sudo` for you.
+ 2) Don't try to run `sudo` or ask for `sudo`. The agent must ask the user to
+    run `sudo` on the agent's behalf.
 
 Further to item 1, an example of good form is:
 
