@@ -12,3 +12,23 @@
     dest: "{{ user_home }}/.tigrc"
     state: link
     force: true
+
+- name: Configure Ghostty.
+  vars:
+    ghostty_config_dir: "{{ ansible_facts['env']['XDG_CONFIG_HOME'] | default(user_home ~ '/.config', true) }}/ghostty"
+  tags:
+    - never
+    - gnome
+  block:
+    - name: Ensure Ghostty configuration directory exists.
+      ansible.builtin.file:
+        path: "{{ ghostty_config_dir }}"
+        state: directory
+        mode: "0755"
+
+    - name: Link Ghostty configuration.
+      ansible.builtin.file:
+        src: "{{ dotfiles_dist }}/config/ghostty/config.ghostty"
+        dest: "{{ ghostty_config_dir }}/config.ghostty"
+        state: link
+        force: true

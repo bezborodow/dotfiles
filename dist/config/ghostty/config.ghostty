@@ -1,0 +1,4 @@
+cursor-style = block
+
+# Let the shell prompt use the configured cursor style.
+shell-integration-features = no-cursor
