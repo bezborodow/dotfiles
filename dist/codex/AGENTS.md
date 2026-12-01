@@ -56,11 +56,19 @@ different combination.
 - Use correct punctuation and full stops for sentences. Otherwise, use title
   case with lower case for English prepositions.
 - Prefer Système international d'unités (SI).
+- When writing comments or documentation:
+ - write objectively,
+ - in the present tense,
+ - without reference to the agent-user chat,
+ - with a view to other agents and users reading it in the future,
+ - in a professional tone,
+ - describing the system that it is documenting in a factual and disciplined
+   manner,
+   with due regard for the principles and practices of science and engineering.
 
 ### ASD-STE100
 
-This is a summary of ASD-STE100 for the agent to follow. The PDF version may be
-under ~/Documents depending on the machine.
+This is a summary of ASD-STE100 for the agent to follow:
 
 - Do not open, search, or load the ASD-STE100 PDF unless asked explicitly. Use
   this summary instead.
@@ -93,6 +101,9 @@ under ~/Documents depending on the machine.
   directly related words.
 - If strict STE wording conflicts with accuracy or established technical usage,
   preserve accuracy and use the clearest consistent wording.
+
+The PDF version may be under ~/Documents, or a skill may be available depending
+on the machine.
 
 ## Security
 
