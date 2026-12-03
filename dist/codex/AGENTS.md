@@ -45,13 +45,8 @@ The agent is to:
 - Use tables instead of lists when comparing multiple variables.
 - Avoid nested lists.
 
-Whenever you reference a local file:
-
-- For text files, give the path as inline code so I can open it in Vim.
-- For other files, call `make_open_link` on the `local_file_links` MCP server
-  with the absolute path. Present the returned URL as a Markdown link.
-- If the tool is unavailable or rejects the file, give the path as inline code.
-- Never open the file yourself or use a Codex sidebar link.
+Give local file paths as inline code so I can open them in Vim. Never open
+the file yourself or use a Codex sidebar link.
 
 Interaction:
 
