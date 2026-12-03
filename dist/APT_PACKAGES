@@ -14,6 +14,7 @@ dpkg-dev
 erlang
 erlang-dev
 fd-find
+file
 fzf
 g++
 g++-16
@@ -62,5 +63,6 @@ tree
 tshark
 universal-ctags
 vim
+xdg-utils
 zlib1g-dev
 zoxide
