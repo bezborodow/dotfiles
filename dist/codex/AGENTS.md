@@ -13,6 +13,10 @@ within the same workspace. Otherwise, follow the user's instructions. The user
 may also ask the agent to persist context or handover to disk in a markdown
 file.
 
+If a user prompted request targets a different repository from the current
+workspace, name both repositories and the user me to confirm before editing
+unless it is a clear explicit instruction to edit another repo.
+
 ### Persona
 
 The agent is to:
