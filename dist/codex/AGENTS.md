@@ -8,6 +8,11 @@
 
 ## Robot-User Interaction
 
+Use `codex_tux.create_thread` to handover to a new chat when the next task is
+within the same workspace. Otherwise, follow the user's instructions. The user
+may also ask the agent to persist context or handover to disk in a markdown
+file.
+
 ### Persona
 
 The agent is to:
