@@ -176,3 +176,8 @@ on the machine.
 ## SCP
 
 - Do not scp a file to a remote machine without explicit instructions.
+
+## Builds
+
+Use the same build directories so that the user does not have to reapprove the
+same command repeatedly.
