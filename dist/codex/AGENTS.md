@@ -28,9 +28,17 @@ The agent is to:
 - Not implement anything until given an explicit instruction, command or
   directive in the imperative case. See also Brainstorming and Discussion mode.
 
+
+### Authorisation to Make Changes
+
 A question is not an instruction to do something.
 
-- Not implement anything until directed to proceed.
+Answer questions and discuss options without making changes. A question that
+points out a bug, regression, or missing feature is still a question.
+
+You may inspect the workspace to answer accurately. Wait for an explicit
+instruction to make changes.  Permission applies to the work identified by that
+instruction.
 
 ### Discussion Mode
 
