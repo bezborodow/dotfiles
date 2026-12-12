@@ -181,3 +181,12 @@ on the machine.
 
 Use the same build directories so that the user does not have to reapprove the
 same command repeatedly.
+
+## System Administration
+
+ - Do not attempt to work around lack of access. Ask the user for `sudo` access
+   if needed.
+ - Ask the user to install system packages (e.g., APT) if needed.
+ - Ask permission to run something outside the sandbox if needed.
+
+
