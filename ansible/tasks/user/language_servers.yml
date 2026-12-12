@@ -1,0 +1,133 @@
+---
+# Explicit prefixes also work when Ansible does not load the interactive shell.
+- name: Ensure npm global directory exists for language servers.
+  ansible.builtin.file:
+    path: "{{ user_home }}/.npm-global"
+    state: directory
+    mode: "0755"
+
+- name: Install npm language server packages.
+  ansible.builtin.command:
+    argv:
+      - npm
+      - install
+      - --global
+      - --prefix
+      - "{{ user_home }}/.npm-global"
+      - "{{ item.package }}"
+    creates: "{{ user_home }}/.npm-global/bin/{{ item.binary }}"
+  loop:
+    - { package: pyright, binary: pyright-langserver }
+    - { package: 'typescript@6', binary: tsc }
+    - { package: typescript-language-server, binary: typescript-language-server }
+
+- name: Inspect existing Rustup installation.
+  ansible.builtin.stat:
+    path: "{{ user_home }}/.cargo/bin/rustup"
+  register: language_servers_rustup
+
+- name: Install Rustup when absent.
+  when: not language_servers_rustup.stat.exists
+  block:
+    - name: Ensure language server cache directory exists.
+      ansible.builtin.file:
+        path: "{{ user_home }}/.cache/dotfiles"
+        state: directory
+        mode: "0755"
+
+    - name: Download Rustup installer.
+      ansible.builtin.get_url:
+        url: https://sh.rustup.rs
+        dest: "{{ user_home }}/.cache/dotfiles/rustup-init.sh"
+        mode: "0644"
+      when: not ansible_check_mode
+
+    # The existing shell configuration already includes the Cargo binary path.
+    - name: Install minimal Rust toolchain without editing shell files.
+      ansible.builtin.command:
+        argv:
+          - sh
+          - "{{ user_home }}/.cache/dotfiles/rustup-init.sh"
+          - -y
+          - --profile
+          - minimal
+          - --no-modify-path
+        creates: "{{ user_home }}/.cargo/bin/rustup"
+
+- name: Inspect installed Rust components.
+  ansible.builtin.command:
+    argv:
+      - "{{ user_home }}/.cargo/bin/rustup"
+      - component
+      - list
+      - --installed
+  register: language_servers_rust_components
+  changed_when: false
+  check_mode: false
+  when: language_servers_rustup.stat.exists or not ansible_check_mode
+
+# The Rustup launcher can exist without its matching toolchain component.
+- name: Install Rust language server and standard library sources.
+  ansible.builtin.command:
+    argv:
+      - "{{ user_home }}/.cargo/bin/rustup"
+      - component
+      - add
+      - "{{ item }}"
+  loop:
+    - rust-analyzer
+    - rust-src
+  when: >-
+    language_servers_rust_components is skipped or
+    not (language_servers_rust_components.stdout_lines
+         | select('match', '^' + item + '(-|$)') | list | length)
+  changed_when: true
+
+# command -v is a shell builtin and recognises installations outside Cargo.
+- name: Check for an existing VHDL language server. # noqa command-instead-of-shell
+  ansible.builtin.shell:
+    cmd: command -v vhdl_ls
+    executable: /bin/bash
+  environment:
+    PATH: "{{ user_home }}/.cargo/bin:{{ ansible_facts['env']['PATH'] }}"
+  register: language_servers_vhdl
+  changed_when: false
+  failed_when: language_servers_vhdl.rc not in [0, 1]
+  check_mode: false
+
+- name: Install VHDL language server when absent.
+  when: language_servers_vhdl.rc != 0
+  block:
+    - name: Fetch VHDL language server source and standard libraries.
+      ansible.builtin.git:
+        repo: https://github.com/VHDL-LS/rust_hdl.git
+        dest: "{{ user_home }}/.cache/dotfiles/rust_hdl"
+        version: v0.88.0
+        depth: 1
+        # Example submodules are not required to build the language server.
+        recursive: false
+        # The installer owns this cache, including interrupted submodule checkouts.
+        force: true
+
+    # Cargo does not install the standard libraries included in the source tree.
+    - name: Install VHDL standard libraries beside the Cargo binary directory.
+      ansible.builtin.copy:
+        src: "{{ user_home }}/.cache/dotfiles/rust_hdl/vhdl_libraries/"
+        dest: "{{ user_home }}/.cargo/vhdl_libraries/"
+        remote_src: true
+        mode: preserve
+      when: not ansible_check_mode
+
+    - name: Build and install VHDL language server.
+      ansible.builtin.command:
+        argv:
+          - "{{ user_home }}/.cargo/bin/cargo"
+          - install
+          - --locked
+          - --root
+          - "{{ user_home }}/.cargo"
+          - --path
+          - "{{ user_home }}/.cache/dotfiles/rust_hdl/vhdl_ls"
+        creates: "{{ user_home }}/.cargo/bin/vhdl_ls"
+      environment:
+        PATH: "{{ user_home }}/.cargo/bin:{{ ansible_facts['env']['PATH'] }}"

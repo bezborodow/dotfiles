@@ -20,6 +20,22 @@ language_id = "python"
 extensions = ["vhd", "vhdl"]
 language_id = "vhdl"
 
+[[workspace.language_extensions]]
+extensions = ["ts", "mts", "cts"]
+language_id = "typescript"
+
+[[workspace.language_extensions]]
+extensions = ["tsx"]
+language_id = "typescriptreact"
+
+[[workspace.language_extensions]]
+extensions = ["js", "mjs", "cjs"]
+language_id = "javascript"
+
+[[workspace.language_extensions]]
+extensions = ["jsx"]
+language_id = "javascriptreact"
+
 [[lsp_servers]]
 language_id = "cpp"
 command = "clangd"
@@ -43,3 +59,28 @@ file_patterns = ["**/*.rs"]
 
 [lsp_servers.heuristics]
 project_markers = ["Cargo.toml", "rust-toolchain.toml"]
+
+# Each language identifier uses the same TypeScript and JavaScript server.
+[[lsp_servers]]
+language_id = "typescript"
+command = "typescript-language-server"
+args = ["--stdio"]
+file_patterns = ["**/*.ts", "**/*.mts", "**/*.cts"]
+
+[[lsp_servers]]
+language_id = "typescriptreact"
+command = "typescript-language-server"
+args = ["--stdio"]
+file_patterns = ["**/*.tsx"]
+
+[[lsp_servers]]
+language_id = "javascript"
+command = "typescript-language-server"
+args = ["--stdio"]
+file_patterns = ["**/*.js", "**/*.mjs", "**/*.cjs"]
+
+[[lsp_servers]]
+language_id = "javascriptreact"
+command = "typescript-language-server"
+args = ["--stdio"]
+file_patterns = ["**/*.jsx"]

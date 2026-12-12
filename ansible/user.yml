@@ -27,6 +27,12 @@
       tags:
         - mcpls
 
+    - name: Install language servers.
+      ansible.builtin.import_tasks: tasks/user/language_servers.yml
+      tags:
+        - mcpls
+        - language-servers
+
     - name: Configure Bash.
       ansible.builtin.import_tasks: tasks/user/bash.yml
 
